@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كوكب الاستيكرز — ملصقات واتساب بصوت</title>
+<meta name="description" content="ملصقات واتساب عربية: بصوت ومتحركة وثابتة، حمّل واستخدم على طول.">
+<link rel="icon" href="assets/logo.png">
+<style>
+:root{--bg:#fff7e8;--card:#fff;--navy:#101b4d;--muted:#6b6f8a;--orange:#ff7a00;--purple:#a020f0;--green:#25d366;--line:#f0e2c8;--chip:#fff}
+body.dark{--bg:#12142b;--card:#1d2042;--navy:#fff;--muted:#b9bce0;--line:#33376b;--chip:#262a55}
+*{box-sizing:border-box;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--navy);padding-bottom:86px}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:8px 14px}
+.top img{height:48px;width:auto}
+.top .name{font-weight:900;font-size:20px;line-height:1.1}
+.top .sub{color:var(--muted);font-size:12px}
+.sp{flex:1}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;background:var(--orange);color:#fff;font-size:15px}
+.btn.ghost{background:var(--chip);color:var(--navy);border:1px solid var(--line)}
+.btn.green{background:var(--green)}
+.hero{text-align:center;padding:26px 16px 8px}
+.hero img{width:min(300px,70vw)}
+.hero h1{font-size:clamp(28px,6vw,44px);margin:8px 0 4px;font-weight:900}
+.hero p{color:var(--muted);margin:4px 0 14px}
+.search{max-width:640px;margin:0 auto;display:flex;gap:8px;padding:0 16px}
+.search input{flex:1;padding:14px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--navy);font-size:16px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:16px;justify-content:flex-start;max-width:1100px;margin:auto}
+@media(min-width:700px){.pills{justify-content:center}}
+.pill{white-space:nowrap;border:1px solid var(--line);background:var(--chip);color:var(--navy);border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer}
+.pill.on{background:var(--navy);color:#fff}
+body.dark .pill.on{background:var(--orange)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;max-width:1100px;margin:auto;padding:0 16px 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;position:relative;box-shadow:0 4px 14px rgba(16,27,77,.06)}
+.card .img{width:100%;aspect-ratio:1;object-fit:contain;cursor:pointer}
+.badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--orange);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:900;cursor:pointer;border:0}
+.heart{position:absolute;top:8px;inset-inline-end:8px;background:var(--chip);border:1px solid var(--line);border-radius:50%;width:36px;height:36px;font-size:17px;cursor:pointer;color:#bbb}
+.heart.on{color:#e91e63}
+.card .acts{display:flex;gap:6px;margin-top:8px}
+.card .acts button,.card .acts a{flex:1;text-align:center;border-radius:12px;padding:9px 4px;font-weight:800;font-size:13px;cursor:pointer;border:1px solid var(--line);background:var(--chip);color:var(--navy)}
+.card .acts .use{background:var(--green);color:#fff;border:0}
+.count{text-align:center;color:var(--muted);font-weight:700}
+.section{max-width:820px;margin:auto;padding:20px 16px;display:none}
+.section.on{display:block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px}
+.panel h2{margin-top:0}
+.types{display:flex;gap:10px;flex-wrap:wrap}
+.type{flex:1;min-width:100px;padding:16px;border-radius:16px;border:2px solid var(--line);background:var(--chip);color:var(--navy);font-weight:900;font-size:17px;cursor:pointer}
+.type.on{border-color:var(--orange);background:#fff1e0;color:#101b4d}
+input[type=text],textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--navy);margin:8px 0;font-size:15px}
+canvas#prev{width:min(320px,80vw);aspect-ratio:1;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/24px 24px;border-radius:16px;display:block;margin:12px auto}
+.rules li{margin:8px 0;line-height:1.7}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:20}
+.nav button{flex:1;background:none;border:0;padding:9px 2px 12px;color:var(--muted);font-weight:800;font-size:12px;cursor:pointer}
+.nav button .ic{display:block;font-size:21px}
+.nav button.on{color:var(--orange)}
+footer{text-align:center;padding:26px 16px;color:var(--muted)}
+footer a{margin:0 8px;font-weight:700;cursor:pointer}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;display:none;z-index:50;max-width:92vw;text-align:center}
+body.dark .toast{background:var(--orange)}
+.more{display:block;margin:0 auto 24px}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="assets/logo.png" alt="كوكب الاستيكرز">
+  <div><div class="name">كوكب الاستيكرز</div><div class="sub">Sticker Planet</div></div>
+  <div class="sp"></div>
+  <button class="btn ghost" id="darkBtn" title="الوضع الليلي">🌙</button>
+  <button class="btn" onclick="show('create')">＋ إنشاء</button>
+</header>
+
+<main id="view-home">
+  <div class="hero">
+    <img src="assets/logo.png" alt="">
+    <h1>ملصقات واتساب بصوت 🔊</h1>
+    <p>ملصقات عربية بصوت ومتحركة وثابتة — حمّل واستخدم على طول، من غير تسجيل.</p>
+    <a class="btn green" href="https://whatsapp.com/channel/0029Vb97LooGk1Fohr5ubj0x" target="_blank" rel="noopener">تابع قناتنا على واتساب</a>
+  </div>
+  <div class="search"><input id="q" type="search" placeholder="دوّر على ملصق…"></div>
+  <div class="pills" id="pills">
+    <button class="pill on" data-f="all">الكل</button>
+    <button class="pill" data-f="sound">🔊 بصوت</button>
+    <button class="pill" data-f="animated">متحرك</button>
+    <button class="pill" data-f="static">ثابت</button>
+    <button class="pill" data-f="top">الأكثر تحميلًا</button>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <button class="btn ghost more" id="moreBtn">عرض المزيد</button>
+</main>
+
+<section class="section" id="view-trending">
+  <div class="panel"><h2>🔥 الترند</h2><p>أحدث الملصقات اللي نزلت في القناة.</p></div>
+  <div class="grid" id="trendGrid" style="padding:0"></div>
+</section>
+
+<section class="section" id="view-favorites">
+  <div class="panel"><h2>❤️ المفضلة</h2><p>الملصقات اللي علّمت عليها بقلب، محفوظة على جهازك.</p></div>
+  <div class="grid" id="favGrid" style="padding:0"></div>
+  <p class="count" id="favEmpty"></p>
+</section>
+
+<section class="section" id="view-create">
+  <div class="panel">
+    <h2>🎨 اصنع ملصقك</h2>
+    <p>اختار النوع الأول:</p>
+    <div class="types">
+      <button class="type on" data-t="sound">🔊 بصوت</button>
+      <button class="type" data-t="animated">🎞️ متحرك</button>
+      <button class="type" data-t="static">🖼️ ثابت</button>
+    </div>
+    <p id="upHint">ارفع فيديو قصير، وهنطلع منه الملصق والصوت.</p>
+    <input type="file" id="file" accept="video/*">
+    <canvas id="prev" width="512" height="512"></canvas>
+    <input type="text" id="txt" placeholder="نص عربي على الملصق (اختياري)">
+    <label>لون النص <input type="color" id="txtColor" value="#101b4d"></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn" id="dlSticker">تنزيل الملصق 512×512</button>
+      <button class="btn ghost" id="dlAudio" style="display:none">تنزيل الصوت</button>
+    </div>
+    <p id="createNote" style="color:var(--muted)"></p>
+  </div>
+  <div class="panel rules">
+    <h2>قواعد النشر النضيف ✅</h2>
+    <ul>
+      <li>من غير موسيقى.</li>
+      <li>من غير مشاهد أو كلمات وحشة، ومن غير إساءة لحد.</li>
+      <li>الملصق يكون من صنعك أو مسموح لك تستخدمه.</li>
+      <li>الملصقات الحلوة ممكن تنزل في قناة «كوكب الاستيكرز».</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="view-request">
+  <div class="panel">
+    <h2>💡 اطلب ملصق</h2>
+    <p>عايز ملصق معين؟ اكتب فكرتك وابعتها لنا على قناة الواتساب، وأحلى الأفكار بتتعمل وتنزل في القناة والموقع.</p>
+    <textarea id="reqText" rows="4" placeholder="مثال: ملصق بصوت بيقول «يا صباح الفل»…"></textarea>
+    <button class="btn green" onclick="sendRequest()">ابعت الطلب</button>
+  </div>
+</section>
+
+<section class="section" id="view-info">
+  <div class="panel" id="infoBody"></div>
+</section>
+
+<footer>
+  <div><img src="assets/logo.png" alt="" style="height:64px"></div>
+  <p>
+    <a onclick="info('about')">من نحن</a>·
+    <a onclick="info('contact')">اتصل بنا</a>·
+    <a onclick="info('privacy')">سياسة الخصوصية</a>·
+    <a onclick="info('terms')">الشروط</a>
+  </p>
+  <p>كوكب الاستيكرز — إنتاج عمر شريف</p>
+</footer>
+
+<nav class="nav">
+  <button class="on" data-v="home"><span class="ic">🏠</span>الرئيسية</button>
+  <button data-v="trending"><span class="ic">🔥</span>الترند</button>
+  <button data-v="create"><span class="ic">➕</span>إنشاء</button>
+  <button data-v="favorites"><span class="ic">❤️</span>المفضلة</button>
+  <button data-v="request"><span class="ic">💡</span>طلب ملصق</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const CHANNEL="https://whatsapp.com/channel/0029Vb97LooGk1Fohr5ubj0x";
+let all=[],filter="all",shown=48;
+const favs=new Set(JSON.parse(localStorage.getItem("sp-favs")||"[]"));
+const dls=JSON.parse(localStorage.getItem("sp-dls")||"{}");
+const $=s=>document.querySelector(s);
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",3500)}
+if(localStorage.getItem("sp-dark")==="1")document.body.classList.add("dark");
+$("#darkBtn").onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem("sp-dark",document.body.classList.contains("dark")?"1":"0")};
+function show(v){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("on"));
+  $("#view-home").style.display=v==="home"?"block":"none";
+  const sec=$("#view-"+v); if(sec)sec.classList.add("on");
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  window.scrollTo({top:0});
+  if(v==="favorites")renderFavs();
+  if(v==="trending")renderInto($("#trendGrid"),all.slice(0,60));
+}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+const INFO={
+ about:["من نحن","«كوكب الاستيكرز» موقع وقناة واتساب لملصقات عربية نضيفة: بصوت ومتحركة وثابتة، من غير موسيقى ومن غير مشاهد أو كلمات وحشة. إنتاج عمر شريف."],
+ contact:["اتصل بنا","كلمنا من خلال قناة الواتساب: <a href='"+CHANNEL+"' target='_blank' rel='noopener'>قناة كوكب الاستيكرز</a>"],
+ privacy:["سياسة الخصوصية","الموقع ما بيجمعش بيانات شخصية وما فيهوش تسجيل دخول. المفضلة وعدد التحميلات بتتحفظ على جهازك بس (localStorage). الملفات اللي بترفعها في استوديو الإنشاء بتتعالج على جهازك ومش بتتبعت لأي خادم."],
+ terms:["الشروط","استخدم الملصقات استخدام شخصي. ممنوع نشر ملصقات فيها موسيقى أو مشاهد أو كلمات وحشة أو إساءة لأي حد. الملصقات ملك أصحابها، والموقع مش مسؤول عن محتوى بيصنعه الزوار على أجهزتهم."]
+};
+function info(k){$("#infoBody").innerHTML="<h2>"+INFO[k][0]+"</h2><p style='line-height:1.9'>"+INFO[k][1]+"</p>";show("info")}
+let audioEl=null;
+function play(s){if(!s.audio)return;if(audioEl)audioEl.pause();audioEl=new Audio(s.audio);audioEl.play().catch(()=>toast("مش قادر أشغّل الصوت دلوقتي"))}
+function bump(id){dls[id]=(dls[id]||0)+1;localStorage.setItem("sp-dls",JSON.stringify(dls))}
+function card(s){
+  const d=document.createElement("div");d.className="card";
+  d.innerHTML=(s.hasSound?'<button class="badge">🔊 بصوت</button>':"")+
+   '<button class="heart'+(favs.has(s.id)?" on":"")+'" title="مفضلة">♥</button>'+
+   '<img class="img" loading="lazy" src="'+s.file+'" alt="ملصق '+(s.caption||s.id)+'">'+
+   '<div class="acts"><a href="'+s.file+'" download="sticker-'+s.id+'.webp">⬇ تحميل</a>'+
+   '<button class="use">استخدم</button></div>';
+  d.querySelector(".img").onclick=()=>play(s);
+  const b=d.querySelector(".badge"); if(b)b.onclick=()=>play(s);
+  d.querySelector(".heart").onclick=e=>{favs.has(s.id)?favs.delete(s.id):favs.add(s.id);localStorage.setItem("sp-favs",JSON.stringify([...favs]));e.target.classList.toggle("on")};
+  d.querySelector("a").onclick=()=>bump(s.id);
+  d.querySelector(".use").onclick=async()=>{
+    bump(s.id);
+    try{
+      const blob=await(await fetch(s.file)).blob();
+      const file=new File([blob],"sticker-"+s.id+".webp",{type:"image/webp"});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"كوكب الاستيكرز"});return}
+    }catch(e){}
+    const a=document.createElement("a");a.href=s.file;a.download="sticker-"+s.id+".webp";a.click();
+    toast("اتحمّل الملصق ✅ افتح واتساب وحطه في ملصقاتك، أو تابع قناتنا يوصلك كل جديد");
+  };
+  return d;
+}
+function renderInto(el,list){el.innerHTML="";list.forEach(s=>el.appendChild(card(s)))}
+function current(){
+  let list=all;
+  if(filter==="sound")list=list.filter(s=>s.hasSound);
+  else if(filter==="animated")list=list.filter(s=>s.animated&&!s.hasSound);
+  else if(filter==="static")list=list.filter(s=>!s.animated);
+  else if(filter==="top")list=[...list].sort((a,b)=>(dls[b.id]||0)-(dls[a.id]||0));
+  const q=$("#q").value.trim();
+  if(q)list=list.filter(s=>(s.caption||"").includes(q)||s.id.includes(q));
+  return list;
+}
+function render(){
+  const list=current();
+  renderInto($("#grid"),list.slice(0,shown));
+  $("#count").textContent=list.length+" ملصق";
+  $("#moreBtn").style.display=list.length>shown?"block":"none";
+}
+$("#moreBtn").onclick=()=>{shown+=48;render()};
+$("#q").oninput=()=>{shown=48;render()};
+document.querySelectorAll("#pills .pill").forEach(p=>p.onclick=()=>{
+  document.querySelectorAll("#pills .pill").forEach(x=>x.classList.remove("on"));
+  p.classList.add("on");filter=p.dataset.f;shown=48;render();
+});
+function renderFavs(){
+  const list=all.filter(s=>favs.has(s.id));
+  renderInto($("#favGrid"),list);
+  $("#favEmpty").textContent=list.length?"":"لسه مفيش مفضلة — دوس على القلب في أي ملصق ❤️";
+}
+function sendRequest(){
+  const t=$("#reqText").value.trim();
+  if(!t)return toast("اكتب فكرة الملصق الأول");
+  window.open(CHANNEL,"_blank");
+  toast("انسخ فكرتك وابعتها في القناة: "+t);
+}
+/* ---- Create studio ---- */
+let ctype="sound",media=null,audioURL=null;
+document.querySelectorAll(".type").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".type").forEach(x=>x.classList.remove("on"));b.classList.add("on");ctype=b.dataset.t;
+  const f=$("#file");
+  if(ctype==="static"){f.accept="image/*";$("#upHint").textContent="ارفع صورة، وهنقصها مربع 512×512."}
+  else if(ctype==="animated"){f.accept="video/*,image/gif";$("#upHint").textContent="ارفع فيديو قصير أو GIF."}
+  else{f.accept="video/*";$("#upHint").textContent="ارفع فيديو قصير، وهنطلع منه الملصق والصوت."}
+});
+function draw(){
+  const c=$("#prev"),x=c.getContext("2d");x.clearRect(0,0,512,512);
+  if(media){
+    const w=media.videoWidth||media.naturalWidth,h=media.videoHeight||media.naturalHeight;
+    const sc=Math.max(512/w,512/h);
+    x.drawImage(media,(512-w*sc)/2,(512-h*sc)/2,w*sc,h*sc);
+  }
+  const t=$("#txt").value.trim();
+  if(t){x.font="900 54px system-ui,Tahoma";x.textAlign="center";x.lineWidth=10;x.strokeStyle="#fff";x.strokeText(t,256,470);x.fillStyle=$("#txtColor").value;x.fillText(t,256,470)}
+}
+$("#txt").oninput=draw;$("#txtColor").oninput=draw;
+$("#file").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  audioURL=null;$("#dlAudio").style.display="none";$("#createNote").textContent="";
+  const url=URL.createObjectURL(f);
+  if(f.type.startsWith("video")){
+    const v=document.createElement("video");v.src=url;v.muted=true;v.loop=true;v.playsInline=true;
+    v.onloadeddata=()=>{media=v;v.play();(function loop(){draw();if(media===v)requestAnimationFrame(loop)})()};
+    if(ctype==="sound"){
+      $("#createNote").textContent="بنطلع الصوت من الفيديو…";
+      try{
+        const stream=v.captureStream?v.captureStream():v.mozCaptureStream();
+        const tracks=stream.getAudioTracks();
+        if(!tracks.length)throw 0;
+        const rec=new MediaRecorder(new MediaStream(tracks));const chunks=[];
+        rec.ondataavailable=ev=>chunks.push(ev.data);
+        rec.onstop=()=>{audioURL=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));$("#dlAudio").style.display="";$("#createNote").textContent="الصوت جاهز ✅ نزّل الملصق والصوت، وحطهم مع بعض في واتساب."};
+        v.onended=()=>rec.state!=="inactive"&&rec.stop();
+        v.currentTime=0;rec.start();v.play();
+        setTimeout(()=>{if(rec.state!=="inactive")rec.stop()},11000);
+      }catch(err){$("#createNote").textContent="المتصفح ده مش قادر يطلع الصوت لوحده — نزّل الملصق المتحرك، والصوت هيتظبط من القناة."}
+    }
+  }else{
+    const img=new Image();img.onload=()=>{media=img;draw()};img.src=url;
+  }
+};
+$("#dlSticker").onclick=()=>{
+  if(!media)return toast("ارفع صورة أو فيديو الأول");
+  draw();
+  $("#prev").toBlob(b=>{
+    const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="sticker-planet.webp";a.click();
+    toast("اتحمّل ملصقك 🎉");
+  },"image/webp",0.92);
+};
+$("#dlAudio").onclick=()=>{if(audioURL){const a=document.createElement("a");a.href=audioURL;a.download="sticker-sound.webm";a.click()}};
+fetch("stickers.json").then(r=>r.json()).then(d=>{all=d.stickers;render()})
+ .catch(()=>{$("#count").textContent="مش قادر أحمّل الملصقات — جرّب تحديث الصفحة"});
+</script>
+</body>
+</html>
